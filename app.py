@@ -1,4 +1,5 @@
 from flask import Flask, request
+from flasgger import Swagger
 
 app = Flask(__name__)
 
@@ -47,4 +48,39 @@ def get_chamado_by_id(chamado_id):
         
     return {"mensagem": "Chamado não encontrado"}, 404   
 
+@app.put("/chamados/<int:chamado_id>")
+def update_chamado(chamado_id):
+    ''' Edita o chamado que tem id == chamado_id '''
+    # 1 - Localiza o chamado que tem id == chamado_id
+    for i, chamado in enumerate(chamados):
+        if chamado["id"] == chamado_id:
+            # 2 - Obtem os dados do cliente
+            dados = request.get_json()
+
+            # 3 - Atualiza os dados do chamado
+            dados["id"] = chamado_id
+            chamados[i] = dados
+
+            # 4 - Retorna os dados editados
+            return {
+                "mensagem": "Chamado editado com sucesso",
+                "chamado": dados
+            }, 200
+    
+    return {"mensagem": "Chamado não encontrado"}, 404
+
+@app.delete("/chamados/<int:chamado_id>")
+def delete_chamado(chamado_id):
+    ''' Deleta o chamado que tem id == chamado_id '''
+    # 1 - Localiza o chamado que o usuário/cliente quer excluir
+    for i, chamado in enumerate(chamados):
+        if chamado["id"] == chamado_id:
+            # 2 - Remove o chamado da lista
+            chamados.pop(i)
+            return {"mensagem": "Chamado deletado com sucesso"
+            }, 200
+
+    return {"mensagem": "Chamado não encontrado"}, 404
+
+    
 
