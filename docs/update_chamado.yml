@@ -1,0 +1,89 @@
+summary: Atualiza um chamado existente
+description: Substitui os dados de um chamado existente identificado pelo seu ID.
+tags:
+  - Chamados
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+  - name: chamado_id
+    in: path
+    type: integer
+    required: true
+    description: Identificador único do chamado a ser atualizado
+    example: 1
+  - name: body
+    in: body
+    required: true
+    description: Novos dados do chamado
+    schema:
+      type: object
+      required:
+        - titulo
+        - descricao
+        - solicitante
+        - prioridade
+        - status
+      properties:
+        titulo:
+          type: string
+          example: Impressora sem conexão no laboratório 2
+        descricao:
+          type: string
+          example: Cabo de rede reconectado, aguardando teste de impressão.
+        solicitante:
+          type: string
+          example: Ana
+        prioridade:
+          type: string
+          enum:
+            - baixa
+            - media
+            - alta
+          example: alta
+        status:
+          type: string
+          enum:
+            - aberto
+            - em_andamento
+            - fechado
+          example: em_andamento
+responses:
+  200:
+    description: Chamado editado com sucesso
+    schema:
+      type: object
+      properties:
+        mensagem:
+          type: string
+          example: Chamado editado com sucesso
+        chamado:
+          type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            titulo:
+              type: string
+              example: Impressora sem conexão no laboratório 2
+            descricao:
+              type: string
+              example: Cabo de rede reconectado, aguardando teste de impressão.
+            solicitante:
+              type: string
+              example: Ana
+            prioridade:
+              type: string
+              example: alta
+            status:
+              type: string
+              example: em_andamento
+  404:
+    description: Chamado não encontrado
+    schema:
+      type: object
+      properties:
+        mensagem:
+          type: string
+          example: Chamado não encontrado

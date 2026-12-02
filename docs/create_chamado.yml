@@ -1,0 +1,61 @@
+summary: Cadastra um novo chamado
+description: Cria um novo chamado de suporte em memória, gerando automaticamente um ID único e definindo o status inicial como "aberto".
+tags:
+  - Chamados
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    description: Dados do chamado a ser cadastrado
+    schema:
+      type: object
+      required:
+        - titulo
+        - descricao
+        - solicitante
+        - prioridade
+      properties:
+        titulo:
+          type: string
+          example: Impressora sem conexão
+        descricao:
+          type: string
+          example: A impressora do laboratório não aparece na rede.
+        solicitante:
+          type: string
+          example: Ana
+        prioridade:
+          type: string
+          enum:
+            - baixa
+            - media
+            - alta
+          example: media
+responses:
+  201:
+    description: Chamado criado com sucesso
+    schema:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        titulo:
+          type: string
+          example: Impressora sem conexão
+        descricao:
+          type: string
+          example: A impressora do laboratório não aparece na rede.
+        solicitante:
+          type: string
+          example: Ana
+        prioridade:
+          type: string
+          example: media
+        status:
+          type: string
+          example: aberto

@@ -1,0 +1,24 @@
+summary: Remove um chamado por ID
+description: Exclui permanentemente da memória o chamado correspondente ao ID informado.
+tags:
+  - Chamados
+produces:
+  - application/json
+parameters:
+  - name: chamado_id
+    in: path
+    type: integer
+    required: true
+    description: Identificador único do chamado a ser excluído
+    example: 1
+responses:
+  204:
+    description: Chamado removido com sucesso (sem corpo de resposta)
+  404:  
+    description: Chamado não encontrado
+    schema:
+      type: object
+      properties:
+        mensagem:
+          type: string
+          example: Chamado não encontrado

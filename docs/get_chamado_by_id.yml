@@ -1,0 +1,45 @@
+summary: Consulta um chamado por ID
+description: Busca e retorna os dados de um chamado específico a partir do seu identificador numérico.
+tags:
+  - Chamados
+produces:
+  - application/json
+parameters:
+  - name: chamado_id
+    in: path
+    type: integer
+    required: true
+    description: Identificador único do chamado
+    example: 1
+responses:
+  200:
+    description: Chamado encontrado com sucesso
+    schema:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        titulo:
+          type: string
+          example: Impressora sem conexão
+        descricao:
+          type: string
+          example: A impressora do laboratório não aparece na rede.
+        solicitante:
+          type: string
+          example: Ana
+        prioridade:
+          type: string
+          example: media
+        status:
+          type: string
+          example: aberto
+  404:
+    description: Chamado não encontrado
+    schema:
+      type: object
+      properties:
+        mensagem:
+          type: string
+          example: Chamado não encontrado

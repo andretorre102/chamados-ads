@@ -1,0 +1,15 @@
+summary: Verifica o status da API
+description: Rota inicial usada para confirmar que a API de chamados está online e respondendo.
+tags:
+  - Status
+produces:
+  - application/json
+responses:
+  200:
+    description: API funcionando corretamente
+    schema:
+      type: object
+      properties:
+        mensagem:
+          type: string
+          example: API de chamados em funcionamento

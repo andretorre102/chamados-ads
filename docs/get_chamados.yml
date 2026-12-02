@@ -1,0 +1,32 @@
+summary: Lista todos os chamados
+description: Retorna uma lista com todos os chamados cadastrados em memória. Caso não exista nenhum chamado, retorna uma lista vazia ([]).
+tags:
+  - Chamados
+produces:
+  - application/json
+responses:
+  200:
+    description: Lista de chamados retornada com sucesso
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: integer
+            example: 1
+          titulo:
+            type: string
+            example: Impressora sem conexão
+          descricao:
+            type: string
+            example: A impressora do laboratório não aparece na rede.
+          solicitante:
+            type: string
+            example: Ana
+          prioridade:
+            type: string
+            example: media
+          status:
+            type: string
+            example: aberto
