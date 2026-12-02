@@ -151,7 +151,7 @@ curl -i http://localhost:5000/
 ```
 ### Exemplos de Requisições e Testes (Etapa 3) - Na interface interativa Swagger UI
 
-Clique aqui: TESTES.md
+Clique aqui: [TESTES.md](TESTES.md)
 
 ---
 
